@@ -1,19 +1,33 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>CreditWise AI - Login</title>
-</head>
-<body>
 
-    <h1>Login to CreditWise AI</h1>
+{% extends 'base.html' %}
 
-    <form method="POST">
-        {% csrf_token %}
+{% block title %}Login | CreditWise AI{% endblock %}
 
-        {{ form.as_p }}
+{% block content %}
 
-        <button type="submit">Login</button>
-    </form>
+<div class="row justify-content-center">
+    <div class="col-md-6">
 
-</body>
-</html>
+        <div class="card shadow p-4">
+            <h2 class="text-center mb-4">Welcome Back</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Login
+                </button>
+            </form>
+
+            <p class="text-center mt-3">
+                New user?
+                <a href="{% url 'register' %}">Create an account</a>
+            </p>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
